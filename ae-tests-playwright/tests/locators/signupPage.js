@@ -1,0 +1,25 @@
+// "Enter Account Information" page + account created / deleted pages
+module.exports = {
+  heading: 'h2:has-text("Enter Account Information")',
+  titleMr: '#id_gender1',
+  titleMrs: '#id_gender2',
+  password: '[data-qa="password"]',
+  day: '[data-qa="days"]',
+  month: '[data-qa="months"]',
+  year: '[data-qa="years"]',
+  firstName: '[data-qa="first_name"]',
+  lastName: '[data-qa="last_name"]',
+  company: '[data-qa="company"]',
+  address: '[data-qa="address"]',
+  address2: '[data-qa="address2"]',
+  country: '[data-qa="country"]',
+  state: '[data-qa="state"]',
+  city: '[data-qa="city"]',
+  zipcode: '[data-qa="zipcode"]',
+  mobile: '[data-qa="mobile_number"]',
+  createAccountButton: '[data-qa="create-account"]',
+
+  accountCreated: '[data-qa="account-created"]',
+  accountDeleted: '[data-qa="account-deleted"]',
+  continueButton: '[data-qa="continue-button"]',
+};

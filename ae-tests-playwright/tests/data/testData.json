@@ -1,0 +1,77 @@
+{
+  "baseURL": "https://automationexercise.com",
+
+  "existingUser": {
+    "name": "Uday",
+    "email": "uday.kmr1@gmail.com",
+    "password": "Uday@123"
+  },
+
+  "accountDetails": {
+    "title": "Mr",
+    "day": "10",
+    "month": "5",
+    "monthName": "May",
+    "year": "1995",
+    "firstName": "Uday",
+    "lastName": "Kumar",
+    "company": "NA",
+    "address": "12 MG Road",
+    "address2": "",
+    "country": "India",
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "zipcode": "560001",
+    "mobile": "9876543210"
+  },
+
+  "newUsers": {
+    "tc01": { "name": "Uday", "emailPrefix": "uday.e2e", "password": "Uday@123",
+              "details": { "firstName": "Uday", "lastName": "Kumar" } },
+    "tc03": { "name": "Testuser", "emailPrefix": "test.user", "password": "Test@122",
+              "details": { "firstName": "Test", "lastName": "user", "mobile": "9876543220" } },
+    "tc07": { "name": "Integ3", "emailPrefix": "integ.user03", "password": "Integ@123",
+              "details": { "firstName": "integ", "lastName": "user03", "address": "Testaddrez" } }
+  },
+
+  "invalidLogin": {
+    "wrongPassword": "Wrong@123"
+  },
+
+  "card": {
+    "nameOnCard": "Uday Kumar",
+    "number": "4111111111111111",
+    "cvc": "123",
+    "expiryMonth": "12",
+    "expiryYear": "2028"
+  },
+
+  "products": {
+    "blueTop":   { "id": "1", "name": "Blue Top" },
+    "menTshirt": { "id": "2", "name": "Men Tshirt" },
+    "searchText": "Tshirt",
+    "searchPattern": "t[\\s-]?shirt",
+    "quantity": "4"
+  },
+
+  "order": {
+    "comment": "Test order"
+  },
+
+  "contact": {
+    "name": "Raj",
+    "email": "uday.kmr1@gmail.com",
+    "subject": "Test",
+    "message": "Testing contact form",
+    "file": "tests/files/sample.txt"
+  },
+
+  "messages": {
+    "accountCreated": "Account Created!",
+    "accountDeleted": "Account Deleted!",
+    "orderPlaced": "Order Placed!",
+    "orderConfirmed": "Congratulations! Your order has been confirmed!",
+    "loginError": "Your email or password is incorrect!",
+    "contactSuccess": "Success! Your details have been submitted successfully."
+  }
+}
