@@ -1,10 +1,10 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
-const td = require('./tests/data/testData.json');
+const td = require('./testData/testData.json');
 
 module.exports = defineConfig({
-  testDir: './tests/specs',
-  globalSetup: require.resolve('./tests/global-setup.js'),
+  testDir: './tests',
+  globalSetup: require.resolve('./utils/global-setup.js'),
   timeout: 90 * 1000,                 // one test max 90 s (site is slow sometimes)
   expect: { timeout: 15 * 1000 },
   fullyParallel: false,

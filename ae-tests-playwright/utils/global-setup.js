@@ -3,7 +3,7 @@
 // because scenarios 2, 4, 5, 6 and 8 log in with it.
 // Uses API 7 (verifyLogin) and API 11 (createAccount).
 const { request } = require('@playwright/test');
-const td = require('./data/testData.json');
+const td = require('../testData/testData.json');
 
 module.exports = async () => {
   const api = await request.newContext({ baseURL: td.baseURL });

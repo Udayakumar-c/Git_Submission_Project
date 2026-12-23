@@ -1,5 +1,5 @@
-// Reads test data from tests/data/testData.json
-const data = require('../data/testData.json');
+// Reads test data from testData/testData.json
+const data = require('../testData/testData.json');
 
 // New email every run, e.g. test.user.1734512345678@gmail.com
 const uniqueEmail = (prefix) => `${prefix}.${Date.now()}@gmail.com`;

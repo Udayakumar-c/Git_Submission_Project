@@ -63,7 +63,7 @@
     "email": "uday.kmr1@gmail.com",
     "subject": "Test",
     "message": "Testing contact form",
-    "file": "tests/files/sample.txt"
+    "file": "testData/sample.txt"
   },
 
   "messages": {

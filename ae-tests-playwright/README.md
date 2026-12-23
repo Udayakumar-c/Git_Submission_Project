@@ -2,24 +2,25 @@
 
 Automates the 9 manual scenarios from `AutomationExercise_Test_Cases.xlsx`.
 
-- **Test data** → `tests/data/testData.json` (JSON)
-- **Locators** → `tests/locators/*.js` (one file per page)
+- **Test data** → `testData/testData.json` (JSON)
+- **Pages** → `pages/*.js` (Page Object Model)
+- **Locators** → `locators/*.js` (one file per page)
 - **Reports** → Allure (`allure-report/`) + Playwright HTML (`playwright-report/`)
 
 ## Test Results
 ✅ 9/9 tests passed (Chromium) — E2E, Integration, Functional
 
 ### Allure Report – Overview
-![Allure Overview](docs/screenshots/allure-01-overview.png)
+![Allure Overview](../Evidence/allure-01-overview.png)
 
 ### Allure Report – Test Steps
-![Allure Suites](docs/screenshots/allure-02-suites-steps.png)
+![Allure Suites](../Evidence/allure-02-suites-steps.png)
 
 ### Behaviors (Epic → Feature → Story)
-![Allure Behaviors](docs/screenshots/allure-03-behaviors.png)
+![Allure Behaviors](../Evidence/allure-03-behaviors.png)
 
 ### Graphs
-![Allure Graphs](docs/screenshots/allure-04-graphs.png)
+![Allure Graphs](../Evidence/allure-04-graphs.png)
 
 ### Timeline
 ![Allure Timeline](../Evidence/allure-05-timeline.png)
@@ -28,50 +29,38 @@ Automates the 9 manual scenarios from `AutomationExercise_Test_Cases.xlsx`.
 ![Allure Invoice Attachment](../Evidence/allure-06-invoice-attachment.png)
 
 ### Playwright HTML Report
-![Playwright Report](docs/screenshots/playwright-report-9-passed.png)
+![Playwright Report](../Evidence/Playwright_Report_All_9_Passed.png)
 ---
 
 ## Folder structure
 
 ```
-ae-tests/
-├── package.json                 # packages + npm scripts
-├── playwright.config.js         # browser, timeouts, reporters (Allure + HTML)
-├── .gitignore
-├── README.md
-└── tests/
-    ├── global-setup.js          # runs once: makes sure uday.kmr1@gmail.com exists
-    ├── data/
-    │   └── testData.json        # ALL test data (users, card, products, messages)
-    ├── files/
-    │   └── sample.txt           # file for Contact Us upload
-    ├── locators/
-    │   ├── index.js             # const L = require('../locators')
-    │   ├── header.js            # top menu
-    │   ├── homePage.js
-    │   ├── loginPage.js         # login + new user signup
-    │   ├── signupPage.js        # Enter Account Information
-    │   ├── productsPage.js      # all products, search, "Added!" popup
-    │   ├── productDetailPage.js
-    │   ├── cartPage.js
-    │   ├── checkoutPage.js
-    │   ├── paymentPage.js       # payment + order placed + invoice
-    │   └── contactPage.js
-    ├── utils/
-    │   ├── fixtures.js          # custom test: blocks Google ads
-    │   ├── testData.js          # loads JSON + uniqueEmail()
-    │   ├── helpers.js           # login(), registerUser(), clearCart() ...
-    │   └── allureMeta.js        # Allure labels from Excel columns
-    └── specs/                   # 1 spec = 1 Excel scenario
-        ├── tc01_register_and_order.spec.js
-        ├── tc02_login_search_checkout.spec.js
-        ├── tc03_register_delete_account.spec.js
-        ├── tc04_contact_us_upload.spec.js
-        ├── tc05_download_invoice.spec.js
-        ├── tc06_guest_cart_after_login.spec.js
-        ├── tc07_deleted_account_login.spec.js
-        ├── tc08_login_wrong_password.spec.js
-        └── tc09_add_product_quantity.spec.js
+ae-tests-playwright/
+├── pages/                       # page classes = actions on each page
+│   ├── index.js
+│   ├── HomePage.js
+│   ├── HeaderPage.js
+│   ├── LoginPage.js
+│   ├── SignupPage.js
+│   ├── ProductsPage.js
+│   ├── ProductDetailPage.js
+│   ├── CartPage.js
+│   ├── CheckoutPage.js
+│   ├── PaymentPage.js
+│   ├── ContactPage.js
+├── locators/                    # selectors only, one file per page
+├── testData/
+│   ├── testData.json            # ALL test data
+│   └── sample.txt               # file for Contact Us upload
+├── utils/
+│   ├── fixtures.js              # blocks ads + creates page objects
+│   ├── testData.js              # loads JSON + uniqueEmail()
+│   ├── priceUtils.js            # "Rs. 500" -> 500
+│   ├── allureMeta.js            # Allure labels
+│   └── global-setup.js          # runs once: makes sure the existing user exists
+├── tests/                       # ONLY spec files (tc01 ... tc09)
+├── playwright.config.js
+└── package.json
 ```
 
 ## Excel → spec mapping
@@ -114,7 +103,7 @@ npx playwright install chromium
 ```
 npm test                      # all 9 tests (headless)
 npm run test:headed           # see the browser
-npx playwright test tests/specs/tc08_login_wrong_password.spec.js   # one test
+npx playwright test tests/tc08_login_wrong_password.spec.js   # one test
 npm run test:e2e              # only @e2e
 npm run test:integration      # only @integration
 npm run test:functional       # only @functional
@@ -146,6 +135,6 @@ npm run html:report
   so tests can run again and again. Scenario 1 in Excel used uday.kmr1@gmail.com — that would clash with scenarios 2, 4, 5, 6, 8.
 - **Cart** of the existing user is cleared at the start of scenarios 2, 5, 6.
 - **workers: 1** — tests run one by one because they share one user account.
-- **Ads**: Google ad pop-ups are blocked in `tests/utils/fixtures.js` (they break clicks on this site).
-- To change any data (email, card, product), edit **only** `tests/data/testData.json`.
-- If the site changes a button, edit **only** the file in `tests/locators/`.
+- **Ads**: Google ad pop-ups are blocked in `utils/fixtures.js` (they break clicks on this site).
+- To change any data (email, card, product), edit **only** `testData/testData.json`.
+- If the site changes a button, edit **only** the file in `locators/`.
