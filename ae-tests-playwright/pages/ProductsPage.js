@@ -14,6 +14,7 @@ class ProductsPage {
   async addToCart(productId) {
     const btn = this.page.locator(L.products.addToCartById(productId)).first();
     await btn.scrollIntoViewIfNeeded();
+    await this.page.waitForLoadState('load');   // wait until the page's JavaScript is ready
     await btn.click();
     await expect(this.page.locator(L.products.modal)).toBeVisible();
   }

@@ -17,6 +17,7 @@ class ContactPage {
   }
 
   async submit() {
+    await this.page.waitForLoadState('load');   // wait until the page's JavaScript is ready
     this.page.once('dialog', (dialog) => dialog.accept());   // click OK on the alert
     await this.page.click(L.contact.submitButton);
   }
