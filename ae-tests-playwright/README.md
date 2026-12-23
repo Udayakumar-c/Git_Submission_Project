@@ -30,6 +30,10 @@ Automates the 9 manual scenarios from `AutomationExercise_Test_Cases.xlsx`.
 
 ### Playwright HTML Report
 ![Playwright Report](../Evidence/Playwright_Report_All_9_Passed.png)
+
+### Jenkins Build – SUCCESS
+![Jenkins Build](../Evidence/jenkins-build-success.png)
+
 ---
 
 ## Folder structure
@@ -126,6 +130,51 @@ each Excel step, screenshot + video + trace on failure, and the downloaded invoi
 ```
 npm run html:report
 ```
+
+### Step 7 — Run in Jenkins (Windows)
+1. Jenkins Dashboard → **New Item** → name `AutomationExercise-Playwright` → **Pipeline** → OK
+2. In the **Pipeline** section, keep **Pipeline script** and paste:
+
+```groovy
+pipeline {
+    agent any
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 30, unit: 'MINUTES')
+    }
+    stages {
+        stage('Get code') {
+            steps {
+                git branch: 'main', url: 'https://github.com/Udayakumar-c/Git_Submission_Project.git'
+            }
+        }
+        stage('Install') {
+            steps {
+                dir('ae-tests-playwright') {
+                    bat 'npm ci'
+                    bat 'npx playwright install chromium'
+                }
+            }
+        }
+        stage('Run tests') {
+            steps {
+                dir('ae-tests-playwright') {
+                    bat 'npm run clean'
+                    bat 'npm test'
+                }
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: 'ae-tests-playwright/playwright-report/**', allowEmptyArchive: true
+        }
+    }
+}
+```
+
+3. **Save** → **Build Now** → open the build → **Console Output**
+4. The HTML report is saved under **Build Artifacts** of each build
 
 ---
 
