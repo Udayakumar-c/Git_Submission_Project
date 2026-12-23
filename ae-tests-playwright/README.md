@@ -21,6 +21,12 @@ Automates the 9 manual scenarios from `AutomationExercise_Test_Cases.xlsx`.
 ### Graphs
 ![Allure Graphs](docs/screenshots/allure-04-graphs.png)
 
+### Timeline
+![Allure Timeline](../Evidence/allure-05-timeline.png)
+
+### Invoice Attachment (Scenario 5)
+![Allure Invoice Attachment](../Evidence/allure-06-invoice-attachment.png)
+
 ### Playwright HTML Report
 ![Playwright Report](docs/screenshots/playwright-report-9-passed.png)
 ---
